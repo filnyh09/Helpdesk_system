@@ -5,6 +5,6 @@ while True:
     flexcmd = cmd.strip().lower()
 
     if flexcmd == "newcase":
-        opprettEinNySakKommando()
+        opprettEinNySakCmd()
 
         
