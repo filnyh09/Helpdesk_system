@@ -9,5 +9,8 @@ while True:
     if flexCmd == "newcase":
         opprettEinNySakCmd()
 
+    elif flexCmdList[0] == "showcase":
+        print(presenterSakCmd(cmdList))
+
     else:
         print("!NOT VALID A COMMAND!")

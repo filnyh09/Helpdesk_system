@@ -28,9 +28,14 @@ def kjoorTerminal():
 
     return cmd, flexCmd, cmdList, flexCmdList
 
-def presenterSakCmd(sak):
+def presenterSakCmd(saklist):
     if not Saksliste:
         return "!THERE ARE NO AVALEBLE CASES AT THIS TIME!"
+    
+    try:
+        sak = saklist[1]
+    except IndexError:
+        sak = None
 
     if sak == None:
         saktitle = [sakobj.title for sakobj in Saksliste]
