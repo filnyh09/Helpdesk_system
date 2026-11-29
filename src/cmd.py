@@ -1,5 +1,6 @@
 import datetime, pick
 from src.sak import *
+from src.tools import clearTheTerminal
 
 def opprettEinNySakCmd():
     title = input("Title på saken: ")
