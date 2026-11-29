@@ -1,10 +1,7 @@
 from src.cmd import *
 
 while True:
-    cmd = input(">")
-    flexcmd = cmd.strip().lower()
+    cmd, flexCmd, cmdList, flexCmdList = kjoorTerminal()
 
-    if flexcmd == "newcase":
+    if flexCmd == "newcase":
         opprettEinNySakCmd()
-
-        
