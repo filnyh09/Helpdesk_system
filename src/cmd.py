@@ -1,7 +1,7 @@
 import datetime, pick
 from src.sak import *
 
-def opprettEinNySakKommando():
+def opprettEinNySakCmd():
     title = input("Title på saken: ")
     beskrivelse = input("Beskriv saken: ")
     # på prioritetsvalg er [1] indexen og [0] selve valget
