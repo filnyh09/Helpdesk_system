@@ -27,3 +27,19 @@ def kjoorTerminal():
         flexCmdList.append(item.lower())
 
     return cmd, flexCmd, cmdList, flexCmdList
+
+def presenterSakCmd(sak):
+    if not Saksliste:
+        return "!THERE ARE NO AVALEBLE CASES AT THIS TIME!"
+
+    if sak == None:
+        saktitle = [sakobj.title for sakobj in Saksliste]
+        sakvalg = pick.pick(saktitle, 'hvilken sak vil du se')
+        sak = sakvalg[1]
+
+    try:
+        sak = int(sak)
+    except ValueError:
+        return "!THE INDEX OF A CASE MUST BE AN INTEGER!"
+
+    return Saksliste[sak].PressenterSaken()

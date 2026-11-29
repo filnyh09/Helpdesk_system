@@ -8,7 +8,7 @@ class sak:
         self.dato = dato
 
     def PressenterSaken(self):
-        melding += f"{self.title}\n"
+        melding = f"{self.title}\n"
         melding += f"åpnet: {self.dato}\n"
         melding += f"prioritet: {self.prioritet}\n"
         melding += f"{self.beskrivelse}"
