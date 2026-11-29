@@ -6,14 +6,17 @@ from src.cmd import *
 while True:
     cmd, flexCmd, cmdList, flexCmdList = kjoorTerminal()
 
+
     if flexCmd == "newcase":
         opprettEinNySakCmd()
 
     elif flexCmdList[0] == "showcase":
+        clearTheTerminal()
         print(presenterSakCmd(cmdList))
 
     elif flexCmd == "clear":
         clearTheTerminal()
+
 
     else:
         print("!NOT VALID A COMMAND!")
