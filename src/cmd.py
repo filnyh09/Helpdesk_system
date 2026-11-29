@@ -20,7 +20,7 @@ def kjoorTerminal():
             cmdList[cmdIndex] += cmdChr
         elif cmdList[cmdIndex] != "":
             cmdIndex += 1
-            cmdList.append(None)
+            cmdList.append("")
 
     flexCmdList = []
     for item in cmdList:
