@@ -5,3 +5,6 @@ while True:
 
     if flexCmd == "newcase":
         opprettEinNySakCmd()
+
+    else:
+        print("!NOT VALID A COMMAND!")
