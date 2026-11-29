@@ -1,3 +1,6 @@
+# ai har bare blit brukt til research og bugfixing.
+# ingen kode er blit generert medmindre annet er notert
+
 from src.cmd import *
 
 while True:
