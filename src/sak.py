@@ -6,6 +6,15 @@ class sak:
         self.title = title
         self.beskrivelse = beskrivelse
         self.dato = dato
+        self.status = 1
+
+        self.statuser = {
+            1: "venter",
+            2: "pågåande",
+            3: "løst",
+            410: "arkivert",
+            404: "stletet"
+        }
 
     def PressenterSaken(self):
         melding = f"{self.title}\n"
@@ -16,22 +25,14 @@ class sak:
         return melding
 
 class tilgangsSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, dato, tilgangsbrukar, tilgangsobjekt):
-        super().__init__(prioritet, title, beskrivelse, dato)
-
-        self.statuser = {
-        1: "venter",
-        2: "vurdering pågår",
-        3: "løst",
-        410: "arkivert",
-        404: "stletet"
-        }
+    def __init__(self, prioritet, title, beskrivelse, dato, statuser, tilgangsbrukar, tilgangsobjekt):
+        super().__init__(prioritet, title, beskrivelse, dato, statuser)
 
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
+        self.statuser = statuser
         self.godkjenner = ""
         self.godkjent = None
-        self.status = 1
 
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
