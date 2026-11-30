@@ -3,12 +3,14 @@ from src.sak import *
 from src.tools import clearTheTerminal
 
 def opprettEinNySakCmd():
-    title = input("Title på saken: ")
-    beskrivelse = input("Beskriv saken: ")
     # på prioritetsvalg er [1] indexen og [0] selve valget
-    prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
+    saksValg = pick.pick(["standard sak", "Tilgangs sak"], 'hvilke sak vil du raportere?')
 
-    Saksliste.append(sak(prioritetsvalg[1] + 1, title, beskrivelse, datetime.date.today()))
+    match saksValg[1]:
+        case 0:
+            opprettEinNyStandarSak()
+        case 1:
+            opprettEinNyTilgangsSak()
 
 def kjoorTerminal():
     cmd = str(input(">"))
