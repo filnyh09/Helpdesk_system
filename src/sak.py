@@ -2,6 +2,7 @@ import datetime, pick
 
 Saksliste = []
 
+# hoved/standard sak
 class sak:
     def __init__(self, prioritet, title, beskrivelse, dato):
         self.prioritet = prioritet
@@ -19,9 +20,9 @@ class sak:
         }
 
     def PressenterSaken(self):
-        melding = f"{self.title}\n"
+        melding = f"{self.title}\n\n"
         melding += f"åpnet: {self.dato}\n"
-        melding += f"prioritet: {self.prioritet}\n"
+        melding += f"prioritet: {self.prioritet}\n\n"
         melding += f"{self.beskrivelse}"
 
         return melding
@@ -34,7 +35,7 @@ def opprettEinNyStandarSak():
 
     Saksliste.append(sak(prioritetsvalg[0], title, beskrivelse, datetime.date.today()))
 
-
+# tilgang relatert sak
 class tilgangsSak(sak):
     def __init__(self, prioritet, title, beskrivelse, dato, statuser, tilgangsbrukar, tilgangsobjekt):
         super().__init__(prioritet, title, beskrivelse, dato, statuser)
@@ -57,3 +58,11 @@ class tilgangsSak(sak):
         melding += f"{self.beskrivelse}\n"
 
         return melding
+
+def opprettEinNyStandarSak():
+    title = input("Title på saken: ")
+    beskrivelse = input("Beskriv saken: ")
+    # på prioritetsvalg er [1] indexen og [0] selve valget
+    prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
+
+    Saksliste.append(sak(prioritetsvalg[0], title, beskrivelse, datetime.date.today()))
