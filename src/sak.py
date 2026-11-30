@@ -33,7 +33,7 @@ def opprettEinNyStandarSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[0]+1, title, beskrivelse, datetime.date.today()))
+    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today()))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
@@ -66,4 +66,4 @@ def opprettEinNyTilgangsSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(tilgangsSak(prioritetsvalg[0]+1, title, beskrivelse, datetime.date.today(), tilgangsbrukar, tilgangsobject))
+    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today(), tilgangsbrukar, tilgangsobject))
