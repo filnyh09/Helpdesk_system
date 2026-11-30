@@ -65,6 +65,24 @@ class tilgangsSak(sak):
 
         return melding
 
+    def AvgjøreTilgang(self, girTilgang, godkjenner):
+        if self.godkjent != None:
+            return "!YOU CAN NOT DESIDE ACCESS IF IT IS ALREDY DECIDED!"
+        if not [1,2].__contains__(self.status):
+            return "!THE SELECTED CASE IS NOT AVALEBLE TO CHANGE!"
+        
+        try:
+            self.godkjent = bool(girTilgang)
+        except ValueError:
+            return "!ACCESS HAS TO BE TYPE BOOL!"
+
+        try:
+            self.godkjenner = str(godkjenner)
+        except ValueError:
+            return "!THE APPROVERS NAME NEEDS TO BE A STRING!"
+
+        return "Avgjørelse fullført"
+
 def opprettEinNyTilgangsSak():
     title = input("Title på saken: ")
     tilgangsbrukar = input("Hvem er det som skal ha tilgang: ")
