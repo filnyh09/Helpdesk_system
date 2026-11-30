@@ -13,7 +13,7 @@ class sak:
             2: "pågåande",
             3: "løst",
             410: "arkivert",
-            404: "stletet"
+            404: "slettet"
         }
 
     def PressenterSaken(self):
