@@ -21,9 +21,11 @@ class sak:
 
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
+        melding += "type: standard\n"
+        melding += f"status: {self.statuser[self.status]}\n"
         melding += f"åpnet: {self.dato}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
-        melding += f"{self.beskrivelse}"
+        melding += f"{self.beskrivelse}\n"
 
         return melding
 
@@ -47,10 +49,13 @@ class tilgangsSak(sak):
 
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
+        melding += "type: tilgangs sak\n"
         melding += f"status: {self.statuser[self.status]}\n"
 
         if self.godkjent:
             melding += f"Godkjent av: {self.godkjenner}\n"
+        elif self.godkjent != None:
+            melding += "ikke godkjent\n"
 
         melding += f"åpnet: {self.dato}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
