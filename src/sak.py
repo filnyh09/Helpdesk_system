@@ -33,16 +33,15 @@ def opprettEinNyStandarSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[0], title, beskrivelse, datetime.date.today()))
+    Saksliste.append(sak(prioritetsvalg[0]+1, title, beskrivelse, datetime.date.today()))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, dato, statuser, tilgangsbrukar, tilgangsobjekt):
-        super().__init__(prioritet, title, beskrivelse, dato, statuser)
+    def __init__(self, prioritet, title, beskrivelse, dato, tilgangsbrukar, tilgangsobjekt):
+        super().__init__(prioritet, title, beskrivelse, dato)
 
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
-        self.statuser = statuser
         self.godkjenner = ""
         self.godkjent = None
 
@@ -61,8 +60,10 @@ class tilgangsSak(sak):
 
 def opprettEinNyStandarSak():
     title = input("Title på saken: ")
+    tilgangsbrukar = input("Hvem er det som skal ha tilgang: ")
+    tilgangsobject = input("Hva skal de ha tilgang til: ")
     beskrivelse = input("Beskriv saken: ")
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
-
-    Saksliste.append(sak(prioritetsvalg[0], title, beskrivelse, datetime.date.today()))
+    
+    Saksliste.append(tilgangsSak(prioritetsvalg[0]+1, title, beskrivelse, datetime.date.today(), tilgangsbrukar, tilgangsobject))
