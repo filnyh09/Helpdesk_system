@@ -54,6 +54,8 @@ class tilgangsSak(sak):
 
         melding += f"åpnet: {self.dato}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
+        melding += f"bruker: {self.tilgangsbrukar}\n"
+        melding += f"tilgang: {self.tilgangsobjekt}\n\n"
         melding += f"{self.beskrivelse}\n"
 
         return melding
