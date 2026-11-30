@@ -1,4 +1,4 @@
-import datetime, pick
+import pick
 from src.sak import *
 from src.tools import clearTheTerminal
 
