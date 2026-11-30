@@ -58,7 +58,7 @@ class tilgangsSak(sak):
 
         return melding
 
-def opprettEinNyStandarSak():
+def opprettEinNyTilgangsSak():
     title = input("Title på saken: ")
     tilgangsbrukar = input("Hvem er det som skal ha tilgang: ")
     tilgangsobject = input("Hva skal de ha tilgang til: ")
