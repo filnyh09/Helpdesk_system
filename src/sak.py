@@ -22,8 +22,7 @@ class tilgangsSak(sak):
         self.statuser = {
         1: "venter",
         2: "vurdering pågår",
-        3: "avvist",
-        4: "godkjent",
+        3: "løst",
         410: "arkivert",
         404: "stletet"
         }
@@ -31,7 +30,7 @@ class tilgangsSak(sak):
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
         self.godkjenner = ""
-        self.godkjent = False
+        self.godkjent = None
         self.status = 1
 
     def PressenterSaken(self):
