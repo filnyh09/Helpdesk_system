@@ -61,11 +61,8 @@ def presenterSakCmd(saklist):
 def visAktiveSaker():
     utdata = ""
     for i in range(5, 0, -1):
-        print("test1")
         for sakobjIndex, sakobj in enumerate(Saksliste):
-            print("test2")
             if  [1, 2].__contains__(sakobj.status) and sakobj.prioritet == i:
-                print("test3")
                 utdata += f"!{sakobj.prioritet}! {sakobj.title}\n"
                 utdata += f"type: {type(sakobj).__name__}\n"
                 utdata += f"oppretet: {sakobj.opprettstid.strftime("%d.%m.%Y kl.%H:%M")}\n"
