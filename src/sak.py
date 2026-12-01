@@ -4,11 +4,12 @@ Saksliste = []
 
 # hoved/standard sak
 class sak:
-    def __init__(self, prioritet, title, beskrivelse, opprettstid):
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder):
         self.prioritet = prioritet
         self.title = title
         self.beskrivelse = beskrivelse
         self.opprettstid = opprettstid
+        self.innmelder = innmelder
         self.status = 1
 
         self.statuser = {
@@ -30,17 +31,18 @@ class sak:
         return melding
 
 def opprettEinNyStandarSak():
+    innmelder = input("hvem er det som registrerer saken: ")
     title = input("Title på saken: ")
     beskrivelse = input("Beskriv saken: ")
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now()))
+    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelder))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, opprettstid, tilgangsbrukar, tilgangsobjekt):
-        super().__init__(prioritet, title, beskrivelse, opprettstid)
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder, tilgangsbrukar, tilgangsobjekt):
+        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelder)
 
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
@@ -84,6 +86,7 @@ class tilgangsSak(sak):
         return "Avgjørelse fullført"
 
 def opprettEinNyTilgangsSak():
+    innmelder = input("hvem er det som registrerer saken: ")
     title = input("Title på saken: ")
     tilgangsbrukar = input("Hvem er det som skal ha tilgang: ")
     tilgangsobject = input("Hva skal de ha tilgang til: ")
@@ -91,4 +94,4 @@ def opprettEinNyTilgangsSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today(), tilgangsbrukar, tilgangsobject))
+    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today(), innmelder, tilgangsbrukar, tilgangsobject))
