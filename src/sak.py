@@ -94,4 +94,4 @@ def opprettEinNyTilgangsSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today(), innmelder, tilgangsbrukar, tilgangsobject))
+    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelder, tilgangsbrukar, tilgangsobject))
