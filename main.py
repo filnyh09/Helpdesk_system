@@ -17,6 +17,10 @@ while True:
     elif flexCmd == "clear":
         clearTheTerminal()
 
+    elif flexCmd == "viewopen":
+        clearTheTerminal()
+        print(visAktiveSaker())
+
 
     else:
         print("!NOT VALID A COMMAND!")
