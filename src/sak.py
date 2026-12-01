@@ -4,11 +4,11 @@ Saksliste = []
 
 # hoved/standard sak
 class sak:
-    def __init__(self, prioritet, title, beskrivelse, dato):
+    def __init__(self, prioritet, title, beskrivelse, opprettstid):
         self.prioritet = prioritet
         self.title = title
         self.beskrivelse = beskrivelse
-        self.dato = dato
+        self.opprettstid = opprettstid
         self.status = 1
 
         self.statuser = {
@@ -23,7 +23,7 @@ class sak:
         melding = f"{self.title}\n\n"
         melding += "type: standard\n"
         melding += f"status: {self.statuser[self.status]}\n"
-        melding += f"åpnet: {self.dato}\n"
+        melding += f"åpnet: {self.opprettstid.date()}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
         melding += f"{self.beskrivelse}\n"
 
@@ -35,12 +35,12 @@ def opprettEinNyStandarSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.date.today()))
+    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now()))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, dato, tilgangsbrukar, tilgangsobjekt):
-        super().__init__(prioritet, title, beskrivelse, dato)
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, tilgangsbrukar, tilgangsobjekt):
+        super().__init__(prioritet, title, beskrivelse, opprettstid)
 
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
@@ -57,7 +57,7 @@ class tilgangsSak(sak):
         elif self.godkjent != None:
             melding += "ikke godkjent\n"
 
-        melding += f"åpnet: {self.dato}\n"
+        melding += f"åpnet: {self.opprettstid}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
         melding += f"bruker: {self.tilgangsbrukar}\n"
         melding += f"tilgang: {self.tilgangsobjekt}\n\n"
