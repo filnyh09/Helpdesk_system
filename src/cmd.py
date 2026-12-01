@@ -72,3 +72,24 @@ def visAktiveSaker():
         return "!THERE ARE NO CASES CURENTLY OPEN!"
     else:
         return utdata
+
+def sjekkUtSakCmd(sakID):
+    if not Saksliste:
+        return "!THE CASE LIST IS CURRENTLY EMPTY!"
+    
+    sakvisning = []
+    sakvisningId = []
+    if sakID == None:
+        for sakObjIndex, sakObj in enumerate(Saksliste):
+            if sakObj.status == 1:
+                sakvisning.append(f"#{sakObjIndex} {sakObj.title} !{sakObj.prioritet}!\n{sakObj.opprettstid}")
+                sakvisningId.append(sakObjIndex)
+        
+        sakvalg = pick.pick(sakvisning, 'hvilken sak vil du se')
+        sakID = sakvisningId[sakvalg[1]]
+
+    if Saksliste[sakID].status == 1:
+        Saksliste[sakID].status = 2
+        return f"Sak #{sakID} {Saksliste[sakID].title} ble vellykket sjekket ut"
+    else:
+        return "!YOU CAN NOT CHECK OUT THE SELECTED CASE!"

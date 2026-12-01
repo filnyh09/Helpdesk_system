@@ -17,6 +17,12 @@ while True:
     elif flexCmd == "clear":
         clearTheTerminal()
 
+    elif flexCmdList[0] == "checkout":
+        try:    
+            print(sjekkUtSakCmd(flexCmdList[1]))
+        except IndexError:
+            print(sjekkUtSakCmd(None))
+
     elif flexCmd == "viewopen":
         clearTheTerminal()
         print(visAktiveSaker())
