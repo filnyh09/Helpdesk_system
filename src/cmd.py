@@ -41,9 +41,15 @@ def presenterSakCmd(saklist):
         sak = None
 
     if sak == None:
-        saktitle = [sakobj.title for sakobj in Saksliste]
-        sakvalg = pick.pick(saktitle, 'hvilken sak vil du se')
-        sak = sakvalg[1]
+        sakvisning = []
+        sakvisningId = []
+        for sakObjIndex, sakObj in enumerate(Saksliste):
+            if not [404, 410].__contains__(sakObj.status):
+                sakvisning.append(f"#{sakObjIndex} {sakObj.title} !{sakObj.prioritet}!\n{sakObj.opprettstid}")
+                sakvisningId.append(sakObjIndex)
+        
+        sakvalg = pick.pick(sakvisning, 'hvilken sak vil du se')
+        sak = sakvisningId[sakvalg[1]]
 
     try:
         sak = int(sak)
