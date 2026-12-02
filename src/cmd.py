@@ -93,3 +93,27 @@ def sjekkUtSakCmd(sakID):
         return f"Sak #{sakID} {Saksliste[sakID].title} ble vellykket sjekket ut"
     else:
         return "!YOU CAN NOT CHECK OUT THE SELECTED CASE!"
+
+def loosSakCmd(sakID):
+    if not Saksliste:
+        return "!THE CASE LIST IS CURRENTLY EMPTY!"
+    
+    sakvisning = []
+    sakvisningId = []
+    if sakID == None:
+        for sakObjIndex, sakObj in enumerate(Saksliste):
+            if [1, 2].__contains__(int(sakObj.status)):
+                sakvisning.append(f"#{sakObjIndex} {sakObj.title} !{sakObj.prioritet}!\n{sakObj.opprettstid}")
+                sakvisningId.append(sakObjIndex)
+        
+        sakvalg = pick.pick(sakvisning, 'hvilken sak skal har du løst')
+        sakID = sakvisningId[sakvalg[1]]
+
+    if [1, 2].__contains__(Saksliste[sakID].status):
+        Saksliste[sakID].solution = input("hva var løsningen (valgfri): ")
+        if Saksliste[sakID].solution.strip() == "":
+            Saksliste[sakID].solution = ""
+        Saksliste[sakID].status = 3
+        return f"Sak #{sakID} {Saksliste[sakID].title} ble vellykket løst"
+    else:
+        return "!YOU CAN NOT SOLVE OUT THE SELECTED CASE!"
