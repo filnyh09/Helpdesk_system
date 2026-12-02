@@ -85,7 +85,7 @@ def sjekkUtSakCmd(sakID):
                 sakvisning.append(f"#{sakObjIndex} {sakObj.title} !{sakObj.prioritet}!\n{sakObj.opprettstid}")
                 sakvisningId.append(sakObjIndex)
         
-        sakvalg = pick.pick(sakvisning, 'hvilken sak vil du se')
+        sakvalg = pick.pick(sakvisning, 'hvilken sak skal du jobbe med')
         sakID = sakvisningId[sakvalg[1]]
 
     if Saksliste[sakID].status == 1:
