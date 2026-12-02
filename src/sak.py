@@ -11,6 +11,7 @@ class sak:
         self.opprettstid = opprettstid
         self.innmelder = innmelder
         self.status = 1
+        self.solution = ""
 
         self.statuser = {
             1: "venter",
