@@ -23,6 +23,12 @@ while True:
         except IndexError:
             print(sjekkUtSakCmd(None))
 
+    elif flexCmdList[0] == "solve":
+        try:    
+            print(loosSakCmd(flexCmdList[1]))
+        except IndexError:
+            print(loosSakCmd(None))
+
     elif flexCmd == "viewopen":
         clearTheTerminal()
         print(visAktiveSaker())
