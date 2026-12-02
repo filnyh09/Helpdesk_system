@@ -1,15 +1,40 @@
 import datetime, pick
 
 Saksliste = []
+InnmelderListe = {}
+nesteInnmelderID = 0
+
+
+def spoorKvenSomMelderSaken():
+    global nesteInnmelderID
+    innmelderValg = []
+    innmelderIDListe = []
+    
+    for ID, name in InnmelderListe.items():
+        innmelderValg.append(name)
+        innmelderIDListe.append(ID)
+    
+    innmelderValg.append("Ny innmelder")
+    innmelderIDListe.append(None)
+    
+    innmelderID = innmelderIDListe[pick.pick(innmelderValg, "hvem er det som melder saken")[1]]
+
+    if innmelderID == None:
+        nyInnmelder = input("Ny innmelder: ")
+        InnmelderListe[nesteInnmelderID] = nyInnmelder
+        innmelderID = nesteInnmelderID
+        nesteInnmelderID += 1
+
+    return innmelderID
 
 # hoved/standard sak
 class sak:
-    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder):
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelderID):
         self.prioritet = prioritet
         self.title = title
         self.beskrivelse = beskrivelse
         self.opprettstid = opprettstid
-        self.innmelder = innmelder
+        self.innmelderID = innmelderID
         self.status = 1
         self.solution = ""
 
@@ -32,13 +57,13 @@ class sak:
         return melding
 
 def opprettEinNyStandarSak():
-    innmelder = input("hvem er det som registrerer saken: ")
+    innmelderID = spoorKvenSomMelderSaken()
     title = input("Title på saken: ")
     beskrivelse = input("Beskriv saken: ")
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelder))
+    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
@@ -87,7 +112,7 @@ class tilgangsSak(sak):
         return "Avgjørelse fullført"
 
 def opprettEinNyTilgangsSak():
-    innmelder = input("hvem er det som registrerer saken: ")
+    innmelderID = spoorKvenSomMelderSaken()
     title = input("Title på saken: ")
     tilgangsbrukar = input("Hvem er det som skal ha tilgang: ")
     tilgangsobject = input("Hva skal de ha tilgang til: ")
@@ -95,4 +120,4 @@ def opprettEinNyTilgangsSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelder, tilgangsbrukar, tilgangsobject))
+    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, tilgangsbrukar, tilgangsobject))
