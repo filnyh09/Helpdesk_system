@@ -29,6 +29,12 @@ while True:
         except IndexError:
             print(loosSakCmd(None))
 
+    elif flexCmdList[0] == "filter":
+        if len(cmdList) > 1:
+            print(visSakFraInnmelder(flexCmdList[1]))
+        else:
+            print(visSakFraInnmelder(None))
+
     elif flexCmd == "viewopen":
         clearTheTerminal()
         print(visAktiveSaker())

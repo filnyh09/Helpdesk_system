@@ -118,16 +118,20 @@ def loosSakCmd(sakID):
     else:
         return "!YOU CAN NOT SOLVE OUT THE SELECTED CASE!"
 
-def visSakFraInnmelder():
-    InnmelderVisning = []
-    for Innmelder in InnmelderListe.values():
-        InnmelderVisning.append(Innmelder)
+def visSakFraInnmelder(filter):
+    if not Saksliste:
+        return "!THE CASELIST IS CURENTLY EMPTY!"
 
-    filter = pick.pick(InnmelderVisning, "kallas innmelder vil du filtrere etter:")
+    if filter == None:
+        InnmelderVisning = []
+        for Innmelder in InnmelderListe.values():
+            InnmelderVisning.append(Innmelder)
+
+        filter = pick.pick(InnmelderVisning, "kallas innmelder vil du filtrere etter:")[1]
 
     utdata = ""
     for sakID, sakObj in enumerate(Saksliste):
-        if filter[1] == sakID:
+        if filter == sakID:
                 utdata += f"!{sakObj.prioritet}! {sakObj.title}\n"
                 utdata += f"type: {type(sakObj).__name__}\n"
                 utdata += f"oppretet: {sakObj.opprettstid.strftime("%d.%m.%Y kl.%H:%M")}\n"
