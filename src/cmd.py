@@ -127,14 +127,17 @@ def visSakFraInnmelder(filter):
         for Innmelder in InnmelderListe.values():
             InnmelderVisning.append(Innmelder)
 
-        filter = pick.pick(InnmelderVisning, "kallas innmelder vil du filtrere etter:")[1]
+        filterPick = pick.pick(InnmelderVisning, "kallas innmelder vil du filtrere etter:")
+        filter = filterPick[1]
+
+    dato_format = "%d.%m.%Y kl.%H:%M"
 
     utdata = ""
     for sakID, sakObj in enumerate(Saksliste):
-        if filter == sakID:
+        if filter == sakObj.innmelderID:
                 utdata += f"!{sakObj.prioritet}! {sakObj.title}\n"
                 utdata += f"type: {type(sakObj).__name__}\n"
-                utdata += f"oppretet: {sakObj.opprettstid.strftime("%d.%m.%Y kl.%H:%M")}\n"
+                utdata += f"oppretet: {sakObj.opprettstid.strftime(dato_format)}\n"
                 utdata += f"ID #{sakID}\n\n\n"
 
     clearTheTerminal()
