@@ -117,3 +117,22 @@ def loosSakCmd(sakID):
         return f"Sak #{sakID} {Saksliste[sakID].title} ble vellykket løst"
     else:
         return "!YOU CAN NOT SOLVE OUT THE SELECTED CASE!"
+
+def visSakFraInnmelder():
+    InnmelderVisning = []
+    for Innmelder in InnmelderListe.values():
+        InnmelderVisning.append(Innmelder)
+
+    filter = pick.pick(InnmelderVisning, "kallas innmelder vil du filtrere etter:")
+
+    utdata = ""
+    for sakID, sakObj in enumerate(Saksliste):
+        if filter[1] == sakID:
+                utdata += f"!{sakObj.prioritet}! {sakObj.title}\n"
+                utdata += f"type: {type(sakObj).__name__}\n"
+                utdata += f"oppretet: {sakObj.opprettstid.strftime("%d.%m.%Y kl.%H:%M")}\n"
+                utdata += f"ID #{sakID}\n\n\n"
+
+    clearTheTerminal()
+
+    return utdata
