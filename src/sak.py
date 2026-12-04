@@ -49,6 +49,12 @@ class sak:
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
         melding += "type: standard\n"
+
+        try:
+            melding += f"innmelder: {InnmelderListe[self.innmelderID]}\n"
+        except KeyError:
+            melding += f"innmelder: !INNMELDER WITH ID #{self.innmelderID} DUES NOT EXIST!\n"
+            
         melding += f"status: {self.statuser[self.status]}\n"
         melding += f"åpnet: {self.opprettstid.date()}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
@@ -78,12 +84,18 @@ class tilgangsSak(sak):
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
         melding += "type: tilgangs sak\n"
+        
+        try:
+            melding += f"innmelder: {InnmelderListe[self.innmelderID]}\n"
+        except KeyError:
+            melding += f"innmelder: !INNMELDER WITH ID #{self.innmelderID} DUES NOT EXIST!\n"
+        
         melding += f"status: {self.statuser[self.status]}\n"
 
         if self.godkjent:
-            melding += f"Godkjent av: {self.godkjenner}\n"
+            melding += f"Godkjeningstatus: godkjent av: {self.godkjenner}\n"
         elif self.godkjent != None:
-            melding += "ikke godkjent\n"
+            melding += "Godkjeningstatus: ikke godkjent\n"
 
         melding += f"åpnet: {self.opprettstid}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
