@@ -160,7 +160,7 @@ class skadeSak(sak):
 
         return melding
 
-def opprettEinNyskadeSak():
+def opprettEinNySkadeSak():
     innmelderID = spoorKvenSomMelderSaken()
     title = input("Title på saken: ")
     utstyr = input("Hvilke utsyr er skadet: ")
@@ -169,4 +169,4 @@ def opprettEinNyskadeSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(skadeSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, utstyr, skadegrad))
+    Saksliste.append(skadeSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, utstyr, skadegrad[1]+1))
