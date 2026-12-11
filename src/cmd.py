@@ -4,13 +4,15 @@ from src.tools import clearTheTerminal
 
 def opprettEinNySakCmd():
     # på prioritetsvalg er [1] indexen og [0] selve valget
-    saksValg = pick.pick(["standard sak", "Tilgangs sak"], 'hvilke sak vil du raportere?')
+    saksValg = pick.pick(["Standard sak", "Tilgangs sak", "Skade sak"], 'hvilke sak vil du raportere?')
 
     match saksValg[1]:
         case 0:
             opprettEinNyStandarSak()
         case 1:
             opprettEinNyTilgangsSak()
+        case 2:
+            opprettEinNyskadeSak()
 
 def kjoorTerminal():
     cmd = str(input(">"))
