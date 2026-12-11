@@ -12,7 +12,7 @@ def opprettEinNySakCmd():
         case 1:
             opprettEinNyTilgangsSak()
         case 2:
-            opprettEinNyskadeSak()
+            opprettEinNySkadeSak()
 
 def kjoorTerminal():
     cmd = str(input(">"))
