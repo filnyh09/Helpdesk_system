@@ -133,3 +133,40 @@ def opprettEinNyTilgangsSak():
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
     Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, tilgangsbrukar, tilgangsobject))
+
+# sak relatert til skadet utstyr
+class skadeSak(sak):
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder, utstyr, skadegrad):
+        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelder)
+
+        self.utstyr = utstyr
+        self.skadegrad = skadegrad
+
+    def PressenterSaken(self):
+        melding = f"{self.title}\n\n"
+        melding += "type: skade sak\n"
+        
+        try:
+            melding += f"innmelder: {InnmelderListe[self.innmelderID]}\n"
+        except KeyError:
+            melding += f"innmelder: !INNMELDER WITH ID #{self.innmelderID} DUES NOT EXIST!\n"
+        
+        melding += f"status: {self.statuser[self.status]}\n"
+        melding += f"åpnet: {self.opprettstid}\n"
+        melding += f"utstyr: {self.utstyr}\n"
+        melding += f"skadegrad: {self.skadegrad}"
+        melding += f"prioritet: {self.prioritet}\n\n"
+        melding += f"{self.beskrivelse}\n"
+
+        return melding
+
+def opprettEinNyskadeSak():
+    innmelderID = spoorKvenSomMelderSaken()
+    title = input("Title på saken: ")
+    utstyr = input("Hvilke utsyr er skadet: ")
+    skadegrad = pick.pick(['1', '2', '3', '4', '5'], 'Velg til hvilke grad det er skadet fra 1(visuel skade) til 5(skrap): ')
+    beskrivelse = input("Beskriv saken: ")
+    # på prioritetsvalg er [1] indexen og [0] selve valget
+    prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
+    
+    Saksliste.append(skadeSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, utstyr, skadegrad))
