@@ -34,5 +34,12 @@ def decodeObjListIntoDictList(List):
     return bottomList
 
 def saveData():
-    with open("Data/data.json", "w") as f:
-        json.dump(decodeObjListIntoDictList(Saksliste), f, indent=2)
+    print("***preparing saving***", end="\r")
+    if InnmelderListe and Saksliste:
+        print("***saving***", end="\r")
+        with open("Data/data.json", "w") as f:
+            json.dump([InnmelderListe, decodeObjListIntoDictList(Saksliste)], f, indent=2)
+        print("***successfully saved***")
+        
+    else:
+        print("!EITHER INNMELDERLISTE OR SAKSLISTE IS EMPTY AND CAN THERFORE NOT SAVE!")
