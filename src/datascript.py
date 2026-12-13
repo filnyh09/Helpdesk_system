@@ -33,12 +33,12 @@ def decodeObjListIntoDictList(List):
 
     return bottomList
 
-def saveData():
+def saveData(InnmelderListe, Saksliste, nesteInnmelderID):
     print("***preparing saving***", end="\r")
     if InnmelderListe and Saksliste:
         print("***saving***", end="\r")
         with open("Data/data.json", "w") as f:
-            json.dump([InnmelderListe, decodeObjListIntoDictList(Saksliste)], f, indent=2)
+            json.dump([InnmelderListe, decodeObjListIntoDictList(Saksliste), nesteInnmelderID], f, indent=2)
         print("***successfully saved***")
         
     else:

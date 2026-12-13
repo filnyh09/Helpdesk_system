@@ -19,7 +19,7 @@ while True:
         clearTheTerminal()
 
     elif flexCmd == "save":
-        saveData()
+        saveData(InnmelderListe, Saksliste, nesteInnmelderID)
 
     elif flexCmdList[0] == "checkout":
         try:    
