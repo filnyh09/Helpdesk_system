@@ -1,5 +1,6 @@
 import pick
 from src.sak import *
+from src.datascript import retreveData
 from src.tools import clearTheTerminal
 
 def opprettEinNySakCmd():
@@ -145,3 +146,7 @@ def visSakFraInnmelder(filter):
     clearTheTerminal()
 
     return utdata
+
+def loadData():
+    global InnmelderListe, Saksliste
+    InnmelderListe, Saksliste = retreveData()
