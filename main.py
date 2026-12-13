@@ -2,6 +2,7 @@
 # ingen kode er blit generert medmindre annet er notert
 
 from src.cmd import *
+from src.datascript import *
 
 while True:
     cmd, flexCmd, cmdList, flexCmdList = kjoorTerminal()
@@ -16,6 +17,9 @@ while True:
 
     elif flexCmd == "clear":
         clearTheTerminal()
+
+    elif flexCmd == "save":
+        saveData()
 
     elif flexCmdList[0] == "checkout":
         try:    
