@@ -39,6 +39,9 @@ while True:
         else:
             print(visSakFraInnmelder(None))
 
+    elif flexCmd == "load":
+        loadData()
+        
     elif flexCmd == "viewopen":
         clearTheTerminal()
         print(visAktiveSaker())
