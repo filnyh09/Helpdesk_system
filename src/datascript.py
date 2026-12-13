@@ -55,6 +55,8 @@ def retreveData():
 
     InnmelderListe = data[0]
     saksdata = data[1]
+    nyNesteInnmelderID = max(int(data[2]), max((int(key) for key in InnmelderListe), default=-1) + 1
+)
 
     for objDict in saksdata:
         try:
@@ -94,4 +96,4 @@ def retreveData():
 
                 Saksliste.append(skadeSak(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, utstyr, skadegrad))
     
-    return InnmelderListe, Saksliste
+    return InnmelderListe, Saksliste, nyNesteInnmelderID

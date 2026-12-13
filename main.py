@@ -3,6 +3,7 @@
 
 from src.cmd import *
 from src.datascript import *
+import src.sak as sak_state
 
 while True:
     cmd, flexCmd, cmdList, flexCmdList = kjoorTerminal()
@@ -19,7 +20,7 @@ while True:
         clearTheTerminal()
 
     elif flexCmd == "save":
-        saveData(InnmelderListe, Saksliste, nesteInnmelderID)
+        saveData(InnmelderListe, Saksliste, sak_state.nesteInnmelderID)
 
     elif flexCmdList[0] == "checkout":
         try:    
