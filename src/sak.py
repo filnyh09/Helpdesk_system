@@ -29,14 +29,14 @@ def spoorKvenSomMelderSaken():
 
 # hoved/standard sak
 class sak:
-    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelderID):
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution):
         self.prioritet = prioritet
         self.title = title
         self.beskrivelse = beskrivelse
         self.opprettstid = opprettstid
         self.innmelderID = innmelderID
-        self.status = 1
-        self.solution = ""
+        self.status = status
+        self.solution = solution
 
         self.statuser = {
             1: "venter",
@@ -69,17 +69,17 @@ def opprettEinNyStandarSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
 
-    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID))
+    Saksliste.append(sak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, 1, ""))
 
 # tilgang relatert sak
 class tilgangsSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder, tilgangsbrukar, tilgangsobjekt):
-        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelder)
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, tilgangsbrukar, tilgangsobjekt, godkjenner, godkjent):
+        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution)
 
         self.tilgangsbrukar = tilgangsbrukar
         self.tilgangsobjekt = tilgangsobjekt
-        self.godkjenner = ""
-        self.godkjent = None
+        self.godkjenner = godkjenner
+        self.godkjent = godkjent
 
     def PressenterSaken(self):
         melding = f"{self.title}\n\n"
@@ -132,12 +132,12 @@ def opprettEinNyTilgangsSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, tilgangsbrukar, tilgangsobject))
+    Saksliste.append(tilgangsSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, 1, "", tilgangsbrukar, tilgangsobject, "", None))
 
 # sak relatert til skadet utstyr
 class skadeSak(sak):
-    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelder, utstyr, skadegrad):
-        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelder)
+    def __init__(self, prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, utstyr, skadegrad):
+        super().__init__(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution)
 
         self.utstyr = utstyr
         self.skadegrad = skadegrad
@@ -169,4 +169,4 @@ def opprettEinNySkadeSak():
     # på prioritetsvalg er [1] indexen og [0] selve valget
     prioritetsvalg = pick.pick(['1', '2', '3', '4', '5'], 'Velg prioritetsnivå fra 1(notering) til 5(kritisk): ')
     
-    Saksliste.append(skadeSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, utstyr, skadegrad[1]+1))
+    Saksliste.append(skadeSak(prioritetsvalg[1]+1, title, beskrivelse, datetime.datetime.now(), innmelderID, 1, "", utstyr, skadegrad[1]+1))
