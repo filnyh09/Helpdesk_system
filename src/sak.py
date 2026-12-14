@@ -97,7 +97,7 @@ class tilgangsSak(sak):
         elif self.godkjent != None:
             melding += "Godkjeningstatus: ikke godkjent\n"
 
-        melding += f"åpnet: {self.opprettstid}\n"
+        melding += f"åpnet: {self.opprettstid.date()}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
         melding += f"bruker: {self.tilgangsbrukar}\n"
         melding += f"tilgang: {self.tilgangsobjekt}\n\n"
@@ -152,7 +152,7 @@ class skadeSak(sak):
             melding += f"innmelder: !INNMELDER WITH ID #{self.innmelderID} DUES NOT EXIST!\n"
         
         melding += f"status: {self.statuser[self.status]}\n"
-        melding += f"åpnet: {self.opprettstid}\n"
+        melding += f"åpnet: {self.opprettstid.date()}\n"
         melding += f"utstyr: {self.utstyr}\n"
         melding += f"skadegrad: {self.skadegrad}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
