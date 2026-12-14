@@ -154,7 +154,7 @@ class skadeSak(sak):
         melding += f"status: {self.statuser[self.status]}\n"
         melding += f"åpnet: {self.opprettstid}\n"
         melding += f"utstyr: {self.utstyr}\n"
-        melding += f"skadegrad: {self.skadegrad}"
+        melding += f"skadegrad: {self.skadegrad}\n"
         melding += f"prioritet: {self.prioritet}\n\n"
         melding += f"{self.beskrivelse}\n"
 
