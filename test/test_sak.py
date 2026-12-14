@@ -1,6 +1,7 @@
 import datetime, pytest
-from src.sak import sak, nesteInnmelderID
+from src.sak import sak, tilgangsSak
 import src.sak as sak_module
+
 
 @pytest.mark.parametrize("prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, resultat", [
     #                                           time: year, month, day, hour, minute, second
@@ -17,4 +18,19 @@ def test_om_sak_klasse_pressenteres_rikdig(prioritet, title, beskrivelse, oppret
         2: "Jan Olav",
     })
     testSak = sak(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution)
+    assert testSak.PressenterSaken() == resultat
+
+
+@pytest.mark.parametrize("prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, tilgangsbrukar, tilgangsobjekt, godkjenner, godkjent, resultat", [
+    #                                           time: year, month, day, hour, minute, second
+    (1, "Bannan", "Bannan er ein bannan", datetime.datetime(2020, 11, 6), 0, 2, "Bannanen er ikke bannan lenger", "Fred", "Bannan", "", None, "Bannan\n\ntype: tilgangs sak\ninnmelder: Jacob\nstatus: pågåande\nåpnet: 2020-11-06\nprioritet: 1\n\nbruker: Fred\ntilgang: Bannan\n\nBannan er ein bannan\n"),
+    (2, "Bannan", "Bannan er ein bannan", datetime.datetime(2016, 5, 25), 1, 2, "Bannanen er ikke bannan lenger", "Bob" ,"Bannan", "", None, "Bannan\n\ntype: tilgangs sak\ninnmelder: Filip\nstatus: pågåande\nåpnet: 2016-05-25\nprioritet: 2\n\nbruker: Bob\ntilgang: Bannan\n\nBannan er ein bannan\n"),
+])
+def test_om_tilgangsSak_klasse_pressenteres_rikdig(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, tilgangsbrukar, tilgangsobjekt, godkjenner, godkjent, resultat, monkeypatch):
+    monkeypatch.setattr(sak_module, "InnmelderListe", {
+        0: "Jacob",
+        1: "Filip",
+        2: "Jan Olav",
+    })
+    testSak = tilgangsSak(prioritet, title, beskrivelse, opprettstid, innmelderID, status, solution, tilgangsbrukar, tilgangsobjekt, godkjenner, godkjent)
     assert testSak.PressenterSaken() == resultat
